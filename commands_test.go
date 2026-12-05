@@ -164,7 +164,11 @@ func TestTheGeneratedCodeCompiles(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	goMod := "module app\n\ngo 1.27\n\nrequire (\n\tgithub.com/reusserdesign/laravel-go-settings v0.0.0\n\tgo.laravel.com v0.2.0\n)\n\nreplace github.com/reusserdesign/laravel-go-settings => " + root + "\n"
+	// Start from this module's go.mod, so the app lists every module it
+	// needs and builds from the module cache the tests already filled,
+	// without looking up older versions of indirect dependencies.
+	goMod := strings.Replace(read(t, "go.mod"), "module github.com/reusserdesign/laravel-go-settings", "module app", 1) +
+		"\nrequire github.com/reusserdesign/laravel-go-settings v0.0.0\n\nreplace github.com/reusserdesign/laravel-go-settings => " + root + "\n"
 	mainGo := `package main
 
 import (
