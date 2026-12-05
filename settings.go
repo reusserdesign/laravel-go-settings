@@ -99,7 +99,8 @@ func (m *Manager) Config() *Config {
 }
 
 // Register installs the package: its service, the settings table and the
-// application's settings migrations.
+// application's settings migrations, and the settings:clear-cache,
+// settings:discover, make:setting and make:settings-migration commands.
 func (m *Manager) Register(app *laravel.Registrar) error {
 	cfg := configFromEnv(app.Env())
 	for _, change := range m.configure {
@@ -139,6 +140,12 @@ func (m *Manager) Register(app *laravel.Registrar) error {
 		}
 		app.Migrations(migration)
 	}
+	app.Commands(
+		&ClearCache{manager: m},
+		&Discover{manager: m},
+		&MakeSettings{manager: m},
+		&MakeMigration{manager: m},
+	)
 
 	return nil
 }
