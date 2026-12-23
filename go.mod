@@ -4,7 +4,7 @@ go 1.27
 
 require (
 	github.com/alicebob/miniredis/v2 v2.41.0
-	go.laravel.com v0.4.0
+	go.laravel.com v0.5.0
 )
 
 require (
